@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(kill 16028 16042)"
+    ]
+  }
+}

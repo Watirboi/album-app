@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /albums/{albumId} {
+      allow read, update, delete: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+    }
+
+    match /wishlist/{itemId} {
+      // The owner can always read/write their own items. Anyone — even
+      // signed out — can read items belonging to a user who has turned
+      // sharing on (see shareSettings below).
+      allow read: if (request.auth != null && request.auth.uid == resource.data.userId)
+                  || isWishlistPublic(resource.data.userId);
+      allow update, delete: if request.auth != null && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+    }
+
+    match /shareSettings/{uid} {
+      // Public read so the /shared/:userId page can check the flag before
+      // anyone is logged in. Only the owner can change their own setting.
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    function isWishlistPublic(uid) {
+      return exists(/databases/$(database)/documents/shareSettings/$(uid)) &&
+             get(/databases/$(database)/documents/shareSettings/$(uid)).data.wishlistPublic == true;
+    }
+  }
+}
