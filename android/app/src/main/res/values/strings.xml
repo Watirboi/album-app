@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Album App</string>
+    <string name="title_activity_main">Album App</string>
+    <string name="package_name">com.watirboi.albumapp</string>
+    <string name="custom_url_scheme">com.watirboi.albumapp</string>
+</resources>

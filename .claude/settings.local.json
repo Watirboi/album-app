@@ -1,7 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "Bash(kill 16028 16042)"
+      "Bash(kill 16028 16042)",
+      "Bash(git add *)",
+      "Bash(git commit -m 'Add Capacitor for Android mobile app *)"
     ]
   }
 }
